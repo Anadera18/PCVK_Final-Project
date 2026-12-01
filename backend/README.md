@@ -8,8 +8,9 @@ It reuses the exact preprocessing + feature pipeline from the training notebook.
 | Method | Path | Description |
 |---|---|---|
 | GET | `/` | Health check / API info |
-| GET | `/motifs` | List supported motif classes + descriptions |
-| POST | `/predict` | Upload an image, get the top-3 predictions |
+| GET | `/motifs` | List supported motifs with descriptions, origins and references |
+| GET | `/motifs/{slug}` | Retrieve details for one motif |
+| POST | `/predict` | Upload an image and get top-3 predictions enriched with motif details |
 | GET | `/docs` | Auto-generated interactive API docs (Swagger UI) |
 
 ## Setup
@@ -40,9 +41,21 @@ Example response:
 ```json
 {
   "predictions": [
-    {"label": "parang", "probability": 0.84},
-    {"label": "ceplok", "probability": 0.08},
-    {"label": "kawung", "probability": 0.04}
+    {
+      "label": "parang",
+      "probability": 0.84,
+      "motif": {
+        "slug": "parang",
+        "name": "Parang",
+        "origin": "Yogyakarta, Java",
+        "description": "A repeating diagonal design built from connected S-like forms...",
+        "colours": "Varies by design",
+        "pattern": "Repeating diagonal lines",
+        "short": "Repeating diagonal lines",
+        "clue": "The model compares the image's texture and colour with its learned examples.",
+        "sources": [{"title": "...", "url": "..."}]
+      }
+    }
   ],
   "all_probabilities": {"parang": 0.84, "...": "..."},
   "feature_length": 114,
@@ -52,5 +65,6 @@ Example response:
 
 ## Files
 
-- `main.py` — FastAPI app, endpoints, request validation, CORS.
+- `main.py` — FastAPI app, endpoints, request validation, CORS and prediction enrichment.
 - `classifier.py` — preprocessing + feature extraction + prediction (`BatikClassifier`).
+- `motifs.py` — curated motif reference data returned by `/motifs` and `/predict`.

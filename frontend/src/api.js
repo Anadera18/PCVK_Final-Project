@@ -1,33 +1,35 @@
-// Small wrapper around the Batik Checker API.
+import { API_BASE, MOCK_PREDICTIONS } from "./config";
 
-import { API_BASE } from "./config";
-
-/**
- * Send an image file to POST /predict.
- * @param {File} file
- * @returns {Promise<object>} the JSON response
- */
-export async function predictImage(file) {
-  const formData = new FormData();
-  formData.append("file", file);
-
-  const response = await fetch(`${API_BASE}/predict`, {
-    method: "POST",
-    body: formData,
-  });
-
-  if (!response.ok) {
-    const detail = await response.json().catch(() => ({}));
-    throw new Error(detail.detail || `Request failed (${response.status})`);
-  }
-
+export async function getMotifs() {
+  const response = await fetch(API_BASE + "/motifs");
+  if (!response.ok) throw new Error("Could not load motif information.");
   return response.json();
 }
 
-/** Fetch the list of supported motifs. */
-export async function fetchMotifs() {
-  const response = await fetch(`${API_BASE}/motifs`);
-  if (!response.ok) throw new Error("Failed to load motifs");
-  const data = await response.json();
-  return data.motifs;
+export async function predictImage(file) {
+  if (MOCK_PREDICTIONS) {
+    await new Promise((r) => setTimeout(r, 800));
+    return {
+      predictions: [
+        { label: "megamendung", probability: 0.78 },
+        { label: "kawung", probability: 0.14 },
+        { label: "ceplok", probability: 0.08 },
+      ],
+      images: {},
+      feature_length: 114,
+    };
+  }
+  const form = new FormData();
+  form.append("file", file);
+  const res = await fetch(API_BASE + "/predict", {
+    method: "POST",
+    body: form,
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(
+      body.detail || "Could not analyse this image. Please try again.",
+    );
+  }
+  return res.json();
 }
