@@ -1,4 +1,4 @@
-"""Batik Checker - FastAPI backend.
+"""BatikLens - FastAPI backend.
 
 Endpoints:
     GET  /            -> health check / API info
@@ -22,6 +22,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from classifier import BatikClassifier
+from motifs import MOTIFS, get_motif
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -29,14 +30,6 @@ from classifier import BatikClassifier
 ALLOWED_CONTENT_TYPES = {"image/jpeg", "image/png", "image/bmp", "image/webp"}
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
 TOP_K = 3
-
-MOTIF_INFO = {
-    "parang": "Diagonal geometric motif with repeated S-like lines.",
-    "kawung": "Radial geometric motif with dense symmetric ovals.",
-    "megamendung": "Cloud/curve motif, traditionally dominated by blue.",
-    "cendrawasih": "Organic floral-fauna (bird of paradise) motif, very colourful.",
-    "ceplok": "Centred geometric rosette with dense symmetric filling.",
-}
 
 classifier = BatikClassifier()
 
@@ -75,9 +68,27 @@ app.add_middleware(
 # ---------------------------------------------------------------------------
 # Schemas
 # ---------------------------------------------------------------------------
+class MotifSource(BaseModel):
+    title: str
+    url: str
+
+
+class MotifInfo(BaseModel):
+    slug: str
+    name: str
+    origin: str
+    description: str
+    colours: str
+    pattern: str
+    short: str
+    clue: str
+    sources: list[MotifSource]
+
+
 class PredictionItem(BaseModel):
     label: str
     probability: float
+    motif: MotifInfo | None = None
 
 
 class PredictResponse(BaseModel):
@@ -107,14 +118,21 @@ def root():
     return {
         "name": "Batik Checker API",
         "status": "ready" if classifier.is_ready() else "model not loaded",
-        "endpoints": ["/", "/motifs", "/predict", "/docs"],
+        "endpoints": ["/", "/motifs", "/motifs/{slug}", "/predict", "/docs"],
     }
 
 
 @app.get("/motifs")
 def motifs():
-    return {"motifs": [{"name": name, "description": desc}
-                       for name, desc in MOTIF_INFO.items()]}
+    return {"motifs": list(MOTIFS.values())}
+
+
+@app.get("/motifs/{slug}", response_model=MotifInfo)
+def motif_detail(slug: str):
+    motif = get_motif(slug)
+    if motif is None:
+        raise HTTPException(status_code=404, detail="Motif not found.")
+    return motif
 
 
 @app.post("/predict", response_model=PredictResponse)
@@ -148,8 +166,13 @@ async def predict(file: UploadFile = File(...)):
         "grayscale": to_data_url(processed["gray"]),
     }
 
+    predictions = [
+        {**prediction, "motif": get_motif(prediction["label"])}
+        for prediction in result["predictions"]
+    ]
+
     return PredictResponse(
-        predictions=result["predictions"],
+        predictions=predictions,
         all_probabilities=result["all_probabilities"],
         feature_length=result["feature_length"],
         images=images,
