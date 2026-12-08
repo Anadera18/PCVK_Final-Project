@@ -1,0 +1,41 @@
+{
+  "purpose": "Final deployment model fitted on all reviewed images.",
+  "dataset_counts": {
+    "parang": 50,
+    "kawung": 37,
+    "megamendung": 37,
+    "cendrawasih": 24,
+    "ceplok": 16
+  },
+  "original_image_count": 164,
+  "augmented_training_image_count": 656,
+  "fixed_parameters": {
+    "rf__class_weight": "balanced",
+    "rf__max_depth": null,
+    "rf__max_features": "sqrt",
+    "rf__min_samples_leaf": 1,
+    "rf__n_estimators": 400
+  },
+  "five_fold_cross_validation": {
+    "macro_f1_mean": 0.5871275195392843,
+    "macro_f1_std": 0.08822533106013478,
+    "accuracy_mean": 0.6589015151515152,
+    "accuracy_std": 0.10287491066911827,
+    "note": "Useful estimate after fitting the parameter choice; not an independent held-out test."
+  },
+  "out_of_fold_metrics": {
+    "macro_f1": 0.594899639306464,
+    "accuracy": 0.6585365853658537
+  },
+  "training_set_metrics_not_for_presentation_as_accuracy": {
+    "macro_f1": 0.9911996679119965,
+    "accuracy": 0.9939024390243902,
+    "note": "These images participated in fitting, so this shows fit rather than generalisation."
+  },
+  "independent_holdout_reference": {
+    "accuracy": 0.6666666666666666,
+    "macro_f1": 0.6328205128205129,
+    "note": "From train_clean_random_forest.py before this all-data deployment fit."
+  },
+  "previous_model_backup": "D:\\PCVK\\PCVK_Final-Project\\models\\backups\\before_full_data_deploy_20261208_170033"
+}
