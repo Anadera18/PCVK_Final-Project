@@ -15,8 +15,6 @@ npm run dev
 The dev server runs at http://localhost:5173 and proxies `/api/*` to the FastAPI
 backend on http://localhost:8000 (see `vite.config.js`).
 
-For local UI work without the backend, set `VITE_MOCK_PREDICTIONS=true` before
-starting Vite. The mock response uses the same shape as `POST /predict`.
 
 ## Pages and source layout
 
@@ -24,7 +22,7 @@ starting Vite. The mock response uses the same shape as `POST /predict`.
 src/
   main.jsx                 React entry point
   App.jsx                  Routes, scan state, upload and prediction lifecycle
-  api.js                   FastAPI /predict client and optional mock response
+  api.js                   FastAPI /predict client
   config.js                API path, accepted file types and size limit
   index.css                Design tokens, screen styles and responsive breakpoints
   pages/

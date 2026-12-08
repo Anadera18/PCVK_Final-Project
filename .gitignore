@@ -4,18 +4,30 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
-.ipynb_checkpoints/
+**/.venv/
+**/venv/
 
 # Node / React frontend
 node_modules/
+**/node_modules/
 frontend/dist/
 npm-debug.log*
 yarn-error.log*
 
-# Data - the dataset is kept outside the repository and is not committed.
+# Data and generated notebook outputs
 data/
+datasets/
+notebooks/outputs/
+notebooks/*.nbconvert.ipynb
+.ipynb_checkpoints/
 
-# Local-only handoff / prompt notes (not part of the project source).
+# Local secrets; keep the committed examples
+.env*
+!.env.example
+**/.env*
+!**/.env.example
+
+# Local-only handoff / prompt notes
 docs/handoff_gdocs.md
 docs/prompt_overview.md
 
