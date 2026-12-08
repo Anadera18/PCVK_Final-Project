@@ -1,12 +1,9 @@
 numpy
-pandas
 scikit-image
 scikit-learn
 # Pin to the tested release: the currently installed v5 build lacks classical
-# CascadeClassifier/HOG APIs required by the cleaning workflow.
+# CascadeClassifier/HOG APIs used by the exploratory scripts.
 opencv-python>=4.10,<4.11
 matplotlib
-seaborn
 joblib
-pillow
 jupyter

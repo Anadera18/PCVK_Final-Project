@@ -12,9 +12,8 @@ frontend/dist/
 npm-debug.log*
 yarn-error.log*
 
-# Data — only the full raw 20-class dataset is excluded (too large).
-# data/selected/ (the 5 classes used for training) IS committed.
-data/raw/
+# Data - the dataset is kept outside the repository and is not committed.
+data/
 
 # Local-only handoff / prompt notes (not part of the project source).
 docs/handoff_gdocs.md

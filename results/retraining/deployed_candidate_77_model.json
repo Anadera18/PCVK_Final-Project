@@ -1,0 +1,19 @@
+{
+  "purpose": "Deployed five-class candidate model fit on all selected source images.",
+  "source_counts": {
+    "megamendung": 46,
+    "parang": 49,
+    "celup": 49,
+    "lasem": 50,
+    "sidomukti": 46
+  },
+  "training_vectors_after_augmentation": 960,
+  "skipped_unreadable": [
+    "D:\\BI\\pcvkdataset\\batik-megamendung\\49.jpg",
+    "D:\\BI\\pcvkdataset\\batik-parang\\47.jpg",
+    "D:\\BI\\pcvkdataset\\batik-celup\\19.jpg"
+  ],
+  "exploratory_holdout_accuracy": 0.7708333333333334,
+  "exploratory_holdout_macro_f1": 0.7707086343309253,
+  "previous_model_backup": "D:\\PCVK\\PCVK_Final-Project\\models\\backups\\before_candidate_77_deploy_20261208_225817"
+}

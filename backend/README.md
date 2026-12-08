@@ -1,7 +1,7 @@
-# Batik Checker — FastAPI backend
+# Batik Lens — FastAPI backend
 
 REST API that classifies Indonesian batik motifs from an uploaded image.
-It reuses the exact preprocessing + feature pipeline from the training notebook.
+It reuses the exact preprocessing + feature pipeline used by the training scripts.
 
 ## Endpoints
 
@@ -10,7 +10,7 @@ It reuses the exact preprocessing + feature pipeline from the training notebook.
 | GET | `/` | Health check / API info |
 | GET | `/motifs` | List supported motifs with descriptions, origins and references |
 | GET | `/motifs/{slug}` | Retrieve details for one motif |
-| POST | `/predict` | Upload an image and get top-3 predictions enriched with motif details |
+| POST | `/predict` | Upload an image and get the ranked predictions enriched with motif details |
 | GET | `/docs` | Auto-generated interactive API docs (Swagger UI) |
 
 ## Setup
@@ -57,7 +57,7 @@ Example response:
       }
     }
   ],
-  "all_probabilities": {"parang": 0.84, "...": "..."},
+  "all_probabilities": {"megamendung": 0.03, "parang": 0.84, "celup": 0.04, "lasem": 0.05, "sidomukti": 0.04},
   "feature_length": 114,
   "images": {"input": "data:image/png;base64,...", "grayscale": "data:image/png;base64,..."}
 }

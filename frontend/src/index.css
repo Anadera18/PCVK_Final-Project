@@ -83,15 +83,10 @@ a {
   font-weight: 800;
   letter-spacing: -0.01em;
 }
-.brand-mark {
-  width: 36px;
+.brand-logo {
+  display: block;
+  width: auto;
   height: 36px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  background: var(--indigo);
 }
 .info-button,
 .icon-button,
@@ -205,6 +200,7 @@ a {
 }
 .scan-actions .button {
   flex: 1;
+  white-space: nowrap;
 }
 .button-gold {
   color: var(--ink);
@@ -274,9 +270,11 @@ a {
   font-weight: 600;
 }
 .motif-tile-image {
+  display: block;
   width: 116px;
   height: 96px;
   border-radius: 18px;
+  object-fit: cover;
 }
 .tips-card {
   display: flex;
@@ -772,10 +770,11 @@ a {
   transform: scale(0.98);
 }
 .motif-card-image {
+  display: block;
   width: 100%;
   height: 112px;
   flex: none;
-  background-position: center;
+  object-fit: cover;
 }
 .motif-card-copy {
   min-height: 68px;
@@ -900,10 +899,12 @@ a {
   font-weight: 600;
 }
 .about-motif-swatch {
+  display: block;
   width: 28px;
   height: 28px;
   flex: none;
   border-radius: 9px;
+  object-fit: cover;
 }
 .about-limitations {
   margin-top: 20px;
@@ -921,6 +922,14 @@ a {
   position: relative;
   flex: none;
   height: 220px;
+  overflow: hidden;
+}
+.motif-hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .hero-back {
   position: absolute;

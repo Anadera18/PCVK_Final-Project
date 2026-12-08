@@ -44,12 +44,12 @@ async def lifespan(app: FastAPI):
         print("Model loaded successfully.")
     except FileNotFoundError as exc:
         print(f"WARNING: could not load model ({exc}). "
-              f"Train the notebook first to create files in models/.")
+              f"Run scripts/deploy_candidate_77_model.py to create files in models/.")
     yield
 
 
 app = FastAPI(
-    title="Batik Checker API",
+    title="Batik Lens API",
     description="Classifies Indonesian batik motifs using classical machine learning.",
     version="0.1.0",
     lifespan=lifespan,
@@ -116,7 +116,7 @@ def to_data_url(bgr_image):
 @app.get("/")
 def root():
     return {
-        "name": "Batik Checker API",
+        "name": "Batik Lens API",
         "status": "ready" if classifier.is_ready() else "model not loaded",
         "endpoints": ["/", "/motifs", "/motifs/{slug}", "/predict", "/docs"],
     }
@@ -140,7 +140,7 @@ async def predict(file: UploadFile = File(...)):
     if not classifier.is_ready():
         raise HTTPException(
             status_code=503,
-            detail="Model not loaded. Run the training notebook to create models/.",
+            detail="Model not loaded. Run scripts/deploy_candidate_77_model.py to create models/.",
         )
 
     if file.content_type not in ALLOWED_CONTENT_TYPES:

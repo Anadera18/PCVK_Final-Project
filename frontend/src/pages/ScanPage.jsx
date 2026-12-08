@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import Icon from "../components/Icon";
 import BottomNav from "../components/BottomNav";
 import { ACCEPTED_TYPES } from "../config";
+import brandLogo from "../assets/brand/batik-lens-logo.svg";
 import CameraCapture from "./CameraCapture";
 
 function cameraErrorMessage(error) {
@@ -110,10 +111,7 @@ export default function ScanPage({ navigate, onSelect, error, motifCatalog }) {
         <main className="scan-main">
           <header className="brand-row">
             <div className="brand">
-              <span className="brand-mark">
-                <Icon name="star" size={20} />
-              </span>
-              <span>Batik Lens</span>
+              <img className="brand-logo" src={brandLogo} alt="Batik Lens" />
             </div>
             <button
               className="info-button"
@@ -190,9 +188,10 @@ export default function ScanPage({ navigate, onSelect, error, motifCatalog }) {
                     navigate(`/motifs/${motif.slug}`);
                   }}
                 >
-                  <span
+                  <img
                     className="motif-tile-image"
-                    style={{ background: motif.swatch }}
+                    src={motif.image}
+                    alt=""
                     aria-hidden="true"
                   />
                   <span>{motif.name}</span>
