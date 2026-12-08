@@ -1,56 +1,66 @@
 # Batik Lens
 
-A website that guesses the **batik motif type** from a photo using classical
-machine learning (no deep learning). Final project for the *Pengolahan Citra dan
-Visi Komputer* (Image Processing and Computer Vision) course.
-
-![Sample images of the five batik classes](results/dataset_samples.png)
+A website that predicts the **batik motif** from a photo using classical machine
+learning (no deep learning). Final project for the *Pengolahan Citra dan Visi
+Komputer* (Image Processing and Computer Vision) course.
 
 ## How it works
 
 ```
-photo → preprocessing → features (GLCM + LBP + HSV) → SVM / Random Forest → predicted motif
+photo → centre crop → preprocessing → features (GLCM + LBP + HSV) → Random Forest → predicted motif
 ```
 
-- **Preprocessing:** resize 128×128 → grayscale + HSV → Gaussian blur → histogram equalization.
-- **Features:** GLCM texture + local LBP texture + HSV colour histogram (4×4×4), concatenated (114 features) then scaled.
-- **Models:** SVM and Random Forest, compared by accuracy, confusion matrix, and 5-fold cross-validation.
-- **Results:** Random Forest is best (hold-out accuracy ≈ 0.69, 5-fold ≈ 0.62).
-- **Website:** **React** frontend + **FastAPI** backend — upload a photo, see the predicted class and confidence.
+- **Preprocessing:** centre crop to a square → resize 128×128 → grayscale + HSV →
+  Gaussian blur (5×5) → histogram equalization.
+- **Features:** GLCM texture + local LBP texture + HSV colour histogram (4×4×4),
+  concatenated into **114 features** and scaled with `StandardScaler`.
+- **Model:** Random Forest with **500 trees**, `class_weight="balanced"`,
+  `max_features="sqrt"`, `random_state=42`.
+- **Reported score:** **77.1% exploratory hold-out accuracy** (macro F1 0.771) on
+  a fixed 48-image hold-out split.
+- **Website:** **React** frontend + **FastAPI** backend — upload a photo and see
+  the predicted motif with its details.
 
-![Sample predictions with confidence scores](results/sample_predictions.png)
+> The 77.1% figure is exploratory: the five-class group was selected after
+> screening source labels. It is not an independent benchmark of a pre-registered
+> class set.
 
 ## Classes (5)
 
-`parang`, `kawung`, `megamendung`, `cendrawasih`, `ceplok`.
+`megamendung`, `parang`, `celup`, `lasem`, `sidomukti`.
 
 ## Project structure
 
 ```
 Final_Project/
-├── data/
-│   ├── raw/                  # original 20-class dataset (archive, not committed)
-│   └── selected/             # 5 classes chosen for training
 ├── notebooks/
-│   └── batik_checker.ipynb   # the ENTIRE ML pipeline lives here (self-contained)
+│   └── batik_lens_pipeline.ipynb         # full pipeline + executed 77.1% result
+├── scripts/
+│   ├── compare_candidate_classifiers.py  # reproduces the 77.1% hold-out result
+│   ├── deploy_candidate_77_model.py      # fits the deployed model on all source images
+│   └── features.py                       # shared preprocessing/feature helpers
 ├── backend/                  # REST API (FastAPI) for prediction
-│   ├── main.py               # endpoints: / , /motifs , /predict , /docs
+│   ├── main.py               # endpoints: / , /motifs , /motifs/{slug} , /predict , /docs
 │   ├── classifier.py         # preprocessing + feature extraction + prediction
+│   ├── motifs.py             # curated motif metadata
 │   └── requirements.txt
 ├── frontend/                 # web app (React + Vite)
-│   ├── src/App.jsx           # upload page + results
+│   ├── src/App.jsx           # routes and prediction lifecycle
 │   ├── src/api.js            # calls the backend
 │   └── package.json
-├── models/                   # model, scaler, labels (joblib) produced by the notebook
-├── results/                  # confusion matrices + metrics.json
+├── models/                   # deployed model, scaler, labels, feature settings
+├── results/retraining/       # comparison and deployment records
 ├── docs/
 │   └── laporan.md            # report draft
-├── requirements.txt          # ML dependencies (notebook)
+├── requirements.txt          # ML dependencies (notebook + scripts + backend)
 └── README.md
 ```
 
-All ML code lives **inside the notebook** — there are no separate scripts. To
-retrain, just change the parameters in the notebook and run it again.
+The full pipeline lives in `notebooks/batik_lens_pipeline.ipynb`, including the
+executed hold-out evaluation and the model-saving cells. The scripts in
+`scripts/` reproduce the same result non-interactively and refit the deployment
+model. Training reads the reviewed source dataset at `D:\BI\pcvkdataset`, which
+is kept outside the repository.
 
 ## Setup
 
@@ -59,19 +69,31 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-## Training / retraining
+## Reproducing the reported result
 
-1. Open `notebooks/batik_checker.ipynb` (select the `.venv` kernel).
-2. Change the parameters in the **Configuration** cell or the model
-   hyperparameters in the **Training** section if needed.
-3. **Run All** (*Cell → Run All*).
+Open `notebooks/batik_lens_pipeline.ipynb` and **Run All**, or run the
+non-interactive comparison:
 
-Generated output:
+```powershell
+.\.venv\Scripts\python.exe scripts\compare_candidate_classifiers.py
+```
 
-- `models/best_model.joblib`, `models/scaler.joblib`, `models/labels.joblib`
-- `results/confusion_matrix_*.png`, `results/cross_validation.png`,
-  `results/dataset_samples.png`, `results/preprocessing_steps.png`,
-  `results/sample_predictions.png`, `results/metrics.json`
+The notebook also writes `results/retraining/current_model_evaluation.json`; the
+script writes `results/retraining/candidate_group_classifier_comparison.json`.
+Both report `rf_baseline_114` hold-out accuracy `0.7708`.
+
+## Retraining / redeploying the app model
+
+Run the final cell of the notebook, or:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\deploy_candidate_77_model.py
+```
+
+Either path fits the same Random Forest configuration on every usable image in
+the five selected source folders and writes `models/best_model.joblib`,
+`models/scaler.joblib`, `models/labels.joblib`, `models/feature_settings.json`,
+and the deployment record.
 
 ## Running the website (React + FastAPI)
 
@@ -99,4 +121,7 @@ Open http://localhost:5173 (the backend must be running). The frontend proxies
 ## Notes
 
 - **Tesseract (OCR) is not used** — batik motifs contain no text, so OCR is not relevant.
-- The best model is selected automatically by highest accuracy.
+- HOG and Gabor features were evaluated as a separate experiment but are not used
+  by the deployed 114-feature backend.
+- The model predicts the closest of the five supported motifs; it is not a
+  general-purpose batik classifier.

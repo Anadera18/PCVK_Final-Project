@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { getMotifs, predictImage } from "./api";
-import { ACCEPTED_TYPES, MAX_FILE_SIZE } from "./config";
+import { ACCEPTED_TYPES, ANALYSIS_MIN_MS, MAX_FILE_SIZE } from "./config";
 import ScanPage from "./pages/ScanPage";
 import AnalysingPage from "./pages/AnalysingPage";
 import ResultPage from "./pages/ResultPage";
@@ -50,9 +50,11 @@ export default function App() {
   useEffect(() => {
     if (route !== "/analysing" || !file || error) return;
     let active = true;
+    let finishTimer;
+    const startedAt = Date.now();
     const timer = setInterval(
       () => setStage((value) => Math.min(value + 1, 3)),
-      650,
+      900,
     );
     let pending = request.current;
     if (!pending || pending.id !== requestId) {
@@ -62,8 +64,15 @@ export default function App() {
     pending.promise
       .then((data) => {
         if (!active) return;
-        setResult(data);
-        navigate("/result");
+        const remaining = Math.max(
+          0,
+          ANALYSIS_MIN_MS - (Date.now() - startedAt),
+        );
+        finishTimer = setTimeout(() => {
+          if (!active) return;
+          setResult(data);
+          navigate("/result");
+        }, remaining);
       })
       .catch((reason) => {
         if (active)
@@ -74,6 +83,7 @@ export default function App() {
     return () => {
       active = false;
       clearInterval(timer);
+      clearTimeout(finishTimer);
     };
   }, [route, file, error, requestId]);
   useEffect(

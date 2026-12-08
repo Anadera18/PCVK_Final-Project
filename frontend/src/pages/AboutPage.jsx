@@ -67,9 +67,10 @@ export default function AboutPage({ navigate }) {
                   navigate(`/motifs/${motif.slug}`);
                 }}
               >
-                <span
+                <img
                   className="about-motif-swatch"
-                  style={{ background: motif.swatch }}
+                  src={motif.image}
+                  alt=""
                   aria-hidden="true"
                 />
                 {motif.name}

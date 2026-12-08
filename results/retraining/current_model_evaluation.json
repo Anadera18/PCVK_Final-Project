@@ -1,0 +1,108 @@
+{
+  "classes": [
+    "megamendung",
+    "parang",
+    "celup",
+    "lasem",
+    "sidomukti"
+  ],
+  "source_counts": {
+    "megamendung": 46,
+    "parang": 49,
+    "celup": 49,
+    "lasem": 50,
+    "sidomukti": 46
+  },
+  "skipped_unreadable": [
+    "D:\\BI\\pcvkdataset\\batik-megamendung\\49.jpg",
+    "D:\\BI\\pcvkdataset\\batik-parang\\47.jpg",
+    "D:\\BI\\pcvkdataset\\batik-celup\\19.jpg"
+  ],
+  "holdout_images": 48,
+  "training_images_after_augmentation": 768,
+  "holdout_accuracy": 0.7708333333333334,
+  "holdout_macro_f1": 0.7707086343309253,
+  "classification_report": {
+    "celup": {
+      "precision": 0.6428571428571429,
+      "recall": 0.9,
+      "f1-score": 0.75,
+      "support": 10.0
+    },
+    "lasem": {
+      "precision": 0.8571428571428571,
+      "recall": 0.6,
+      "f1-score": 0.7058823529411765,
+      "support": 10.0
+    },
+    "megamendung": {
+      "precision": 0.7777777777777778,
+      "recall": 0.7777777777777778,
+      "f1-score": 0.7777777777777778,
+      "support": 9.0
+    },
+    "parang": {
+      "precision": 0.875,
+      "recall": 0.7,
+      "f1-score": 0.7777777777777778,
+      "support": 10.0
+    },
+    "sidomukti": {
+      "precision": 0.8,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.8421052631578947,
+      "support": 9.0
+    },
+    "accuracy": 0.7708333333333334,
+    "macro avg": {
+      "precision": 0.7905555555555555,
+      "recall": 0.7733333333333333,
+      "f1-score": 0.7707086343309253,
+      "support": 48.0
+    },
+    "weighted avg": {
+      "precision": 0.790625,
+      "recall": 0.7708333333333334,
+      "f1-score": 0.7690739307418873,
+      "support": 48.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      7,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      7,
+      2,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      9,
+      0,
+      1
+    ],
+    [
+      2,
+      0,
+      1,
+      6,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      8
+    ]
+  ],
+  "warning": "The five-class group was selected after source screening. Treat this score as exploratory, not an independent benchmark."
+}

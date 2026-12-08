@@ -6,6 +6,12 @@ export default function MotifPage({ navigate, slug, motifCatalog }) {
   return (
     <div className="app-shell motif-shell">
       <div className="motif-hero" style={{ background: motif.swatch }}>
+        <img
+          className="motif-hero-image"
+          src={motif.image}
+          alt=""
+          aria-hidden="true"
+        />
         <button
           className="hero-back"
           type="button"

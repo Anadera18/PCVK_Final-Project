@@ -1,18 +1,28 @@
 {
-  "preprocessing": "centre crop to square, resize 128x128, grayscale and HSV, Gaussian blur 5x5, grayscale histogram equalization",
-  "baseline_features": {
-    "glcm": 80,
+  "model": "Random Forest, trained on all selected source images plus training-only augmentation",
+  "classes": [
+    "megamendung",
+    "parang",
+    "celup",
+    "lasem",
+    "sidomukti"
+  ],
+  "preprocessing": "centre crop square, resize 128x128, grayscale and HSV, Gaussian blur 5x5, grayscale histogram equalization",
+  "features": {
+    "glcm": 40,
     "lbp": 10,
     "hsv_histogram": 64,
     "total": 114
   },
-  "deployed_model": "Random Forest baseline only; HOG and Gabor are reported as a separate experiment",
-  "seed": 42,
-  "best_params": {
-    "rf__class_weight": "balanced",
-    "rf__max_depth": null,
-    "rf__max_features": "sqrt",
-    "rf__min_samples_leaf": 1,
-    "rf__n_estimators": 200
+  "parameters": {
+    "n_estimators": 500,
+    "class_weight": "balanced",
+    "max_features": "sqrt",
+    "seed": 42
+  },
+  "exploratory_holdout_reference": {
+    "accuracy": 0.7708333333333334,
+    "macro_f1": 0.7707086343309253,
+    "note": "The motif group was selected through exploration; report this as exploratory."
   }
 }

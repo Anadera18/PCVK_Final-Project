@@ -1,72 +1,70 @@
+import megamendungImage from "../assets/motifs/megamendung.jpg";
+import parangImage from "../assets/motifs/parang.jpg";
+import celupImage from "../assets/motifs/celup.jpg";
+import lasemImage from "../assets/motifs/lasem.jpg";
+import sidomuktiImage from "../assets/motifs/sidomukti.jpg";
+
 export const motifs = {
-  parang: {
-    slug: "parang",
-    name: "Parang",
-    origin: "Details to be verified",
-    description: "Details to be verified.",
-    colours: "Details to be verified",
-    pattern: "Details to be verified",
-    short: "Repeating diagonal lines",
-    swatch:
-      "repeating-linear-gradient(135deg,#5B341B 0 12px,#E8D2A8 12px 16px,#8A5430 16px 30px,#E8D2A8 30px 33px)",
-  }, // TODO: verify copy
-
-  kawung: {
-    slug: "kawung",
-    name: "Kawung",
-    origin: "Details to be verified",
-    description: "Details to be verified.",
-    colours: "Details to be verified",
-    pattern: "Details to be verified",
-    short: "Symmetric oval forms",
-    swatch:
-      "radial-gradient(circle at center,#F0DFC0 0 26%,#6B3F22 27% 52%,#E8D2A8 53% 100%) 0 0/30px 30px",
-  }, // TODO: verify copy
-
   megamendung: {
     slug: "megamendung",
     name: "Megamendung",
     origin: "Cirebon, West Java",
-    description: [
-      "Mega mendung means rain cloud in Indonesian.",
-      "The motif layers curving cloud bands, usually shaded from light to dark",
-      "in one colour. It is commonly read as a symbol of calm and patience.",
-    ].join(" "),
-    colours: "Blue, sometimes red",
-    pattern: "Curved, flowing bands",
+    description: "Layered cloud forms create a flowing, continuous pattern.",
+    colours: "Often blue; colours vary by design",
+    pattern: "Layered curved cloud bands",
     short: "Curved cloud bands",
-    clue: "A wavy, curved texture together with a strong blue colour.",
+    image: megamendungImage,
     swatch:
       "repeating-radial-gradient(circle at 50% 120%,#1F3A8A 0 9px,#8FB3E8 9px 14px,#2F5BB8 14px 24px,#DCE8FA 24px 28px)",
   },
-
-  cendrawasih: {
-    slug: "cendrawasih",
-    name: "Cendrawasih",
-    origin: "Details to be verified",
-    description: "Details to be verified.",
-    colours: "Details to be verified",
-    pattern: "Details to be verified",
-    short: "Floral and fauna shapes",
-    swatch: [
-      "radial-gradient(circle at 30% 30%,#E9B44C 0 18%,transparent 19%),",
-      "radial-gradient(circle at 70% 60%,#D6452B 0 20%,transparent 21%),",
-      "radial-gradient(circle at 40% 85%,#1F7A6B 0 16%,transparent 17%),",
-      "#1B2370",
-    ].join(""),
-  }, // TODO: verify copy
-
-  ceplok: {
-    slug: "ceplok",
-    name: "Ceplok",
-    origin: "Details to be verified",
-    description: "Details to be verified.",
-    colours: "Details to be verified",
-    pattern: "Details to be verified",
-    short: "Geometric rosette",
+  parang: {
+    slug: "parang",
+    name: "Parang",
+    origin: "Yogyakarta, Java",
+    description: "A repeating diagonal design built from connected S-like forms.",
+    colours: "Varies by design",
+    pattern: "Repeating diagonal lines",
+    short: "Repeating diagonal lines",
+    image: parangImage,
     swatch:
-      "repeating-conic-gradient(from 22.5deg at 50% 50%,#5B341B 0 22.5deg,#E8D2A8 22.5deg 45deg) 0 0/36px 36px",
-  }, // TODO: verify copy
+      "repeating-linear-gradient(135deg,#5B341B 0 12px,#E8D2A8 12px 16px,#8A5430 16px 30px,#E8D2A8 30px 33px)",
+  },
+  celup: {
+    slug: "celup",
+    name: "Celup",
+    origin: "Indonesia; regional styles vary",
+    description: "Dye-resist techniques create bold rings and irregular colour fields.",
+    colours: "Often high-contrast and multicoloured",
+    pattern: "Dye-resist circles and colour fields",
+    short: "Dye-resist colour patterns",
+    image: celupImage,
+    swatch:
+      "radial-gradient(circle at 25% 25%,#F4B942 0 12%,transparent 13%),radial-gradient(circle at 70% 60%,#BD2C5A 0 17%,transparent 18%),#1F3A8A",
+  },
+  lasem: {
+    slug: "lasem",
+    name: "Lasem",
+    origin: "Lasem, Central Java",
+    description: "A detailed coastal batik tradition with rich decorative compositions.",
+    colours: "Often red, blue, brown, and cream",
+    pattern: "Detailed floral and decorative forms",
+    short: "Detailed coastal batik",
+    image: lasemImage,
+    swatch:
+      "repeating-radial-gradient(circle at 30% 35%,#B23A32 0 7px,#E8D2A8 8px 12px,#163C77 13px 20px,#7C3A22 21px 28px)",
+  },
+  sidomukti: {
+    slug: "sidomukti",
+    name: "Sidomukti",
+    origin: "Surakarta and Yogyakarta, Java",
+    description: "Ordered geometric panels use symmetrical ornamental forms.",
+    colours: "Often brown, cream, and indigo",
+    pattern: "Symmetrical geometric ornamental panels",
+    short: "Symmetrical ornamental panels",
+    image: sidomuktiImage,
+    swatch:
+      "repeating-conic-gradient(from 45deg,#3F281C 0 25%,#E5D0A5 25% 50%,#213C74 50% 75%,#A55A2A 75% 100%) 0 0/34px 34px",
+  },
 };
 
 export const motifList = Object.values(motifs);

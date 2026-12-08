@@ -21,9 +21,10 @@ export default function MotifGalleryPage({ navigate, motifCatalog }) {
                 navigate(`/motifs/${motif.slug}`);
               }}
             >
-              <span
+              <img
                 className="motif-card-image"
-                style={{ background: motif.swatch }}
+                src={motif.image}
+                alt=""
                 aria-hidden="true"
               />
               <span className="motif-card-copy">

@@ -1,0 +1,46 @@
+{
+  "purpose": "Final exploratory model comparison; current app model was not changed.",
+  "classes": [
+    "megamendung",
+    "parang",
+    "celup",
+    "lasem",
+    "sidomukti"
+  ],
+  "counts": {
+    "megamendung": 46,
+    "parang": 49,
+    "celup": 49,
+    "lasem": 50,
+    "sidomukti": 46
+  },
+  "holdout_images": 48,
+  "training_images_after_augmentation": 768,
+  "results": {
+    "rf_baseline_114": {
+      "holdout_accuracy": 0.7708333333333334,
+      "holdout_macro_f1": 0.7707086343309253,
+      "feature_length": 114,
+      "backend_compatible": true
+    },
+    "svm_rbf_baseline_114": {
+      "holdout_accuracy": 0.7291666666666666,
+      "holdout_macro_f1": 0.727020202020202,
+      "feature_length": 114,
+      "backend_compatible": true
+    },
+    "svm_linear_baseline_114": {
+      "holdout_accuracy": 0.625,
+      "holdout_macro_f1": 0.6283891547049442,
+      "feature_length": 114,
+      "backend_compatible": true
+    },
+    "svm_rbf_hog_gabor": {
+      "holdout_accuracy": 0.7291666666666666,
+      "holdout_macro_f1": 0.7318197454420364,
+      "feature_length": 1894,
+      "backend_compatible": false
+    }
+  },
+  "warning": "The class group and models were tested after earlier screening. Treat these as experimental, not a final independent benchmark."
+}

@@ -33,7 +33,10 @@ export default function AnalysingPage({
       </div>
       <section className="analysis-intro">
         <h1>Reading the pattern</h1>
-        <p>Batik Lens looks at texture and colour, then matches the motif.</p>
+        <p>
+          Batik Lens looks at texture and colour, then matches the motif. This
+          takes a few seconds.
+        </p>
       </section>
       <section className="steps-card" aria-label="Analysis progress">
         {steps.map(([title, detail], index) => (

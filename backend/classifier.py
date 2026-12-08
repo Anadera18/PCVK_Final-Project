@@ -2,7 +2,7 @@
 
 This module is the bridge between the trained model (in ../models) and the
 FastAPI backend. It reuses the EXACT same preprocessing and feature pipeline as
-the training notebook (`notebooks/batik_checker.ipynb`):
+the training scripts in `scripts/`:
 
     resize 128x128 -> grayscale + HSV -> Gaussian blur -> histogram equalization
     features = GLCM + LBP + HSV histogram (114 dims) -> StandardScaler
@@ -16,7 +16,7 @@ import numpy as np
 from skimage.feature import graycomatrix, graycoprops, local_binary_pattern
 
 # ---------------------------------------------------------------------------
-# Paths & configuration (must match the notebook)
+# Paths & configuration (must match the training pipeline)
 # ---------------------------------------------------------------------------
 BACKEND_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BACKEND_DIR.parent

@@ -12,8 +12,8 @@ export async function predictImage(file) {
     return {
       predictions: [
         { label: "megamendung", probability: 0.78 },
-        { label: "kawung", probability: 0.14 },
-        { label: "ceplok", probability: 0.08 },
+        { label: "parang", probability: 0.14 },
+        { label: "celup", probability: 0.08 },
       ],
       images: {},
       feature_length: 114,
