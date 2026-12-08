@@ -128,8 +128,7 @@ export default function ScanPage({ navigate, onSelect, error, motifCatalog }) {
           <section className="intro">
             <h1>Which batik is this?</h1>
             <p>
-              Photograph a cloth and Batik Lens names its motif, with a
-              confidence score.
+              Photograph a cloth and Batik Lens names its motif.
             </p>
           </section>
           <section className="scan-card">

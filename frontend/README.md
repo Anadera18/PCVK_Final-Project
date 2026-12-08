@@ -25,12 +25,12 @@ src/
   main.jsx                 React entry point
   App.jsx                  Routes, scan state, upload and prediction lifecycle
   api.js                   FastAPI /predict client and optional mock response
-  config.js                API path, accepted file types, size and confidence limits
+  config.js                API path, accepted file types and size limit
   index.css                Design tokens, screen styles and responsive breakpoints
   pages/
     ScanPage.jsx           Camera/gallery selection and motif preview strip
     AnalysingPage.jsx      Four-step processing state
-    ResultPage.jsx         Confident and low-confidence result variants
+    ResultPage.jsx         Predicted motif and its details
     MotifGalleryPage.jsx   Browse all recognized motifs
     MotifPage.jsx          Data-driven motif detail
     AboutPage.jsx          Project overview, method and limitations
@@ -38,7 +38,6 @@ src/
     AppHeader.jsx          Back button and screen title
     BottomNav.jsx          Scan, Motifs and About navigation
     Icon.jsx               Shared decorative SVG icons
-    MatchList.jsx          Top-three predictions and confidence bars
   data/
     motifs.js              Local swatch fallbacks when the API is unavailable
 ```

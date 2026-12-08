@@ -41,13 +41,23 @@ HSV_RANGES = [0, 180, 0, 256, 0, 256]
 # ---------------------------------------------------------------------------
 # Preprocessing
 # ---------------------------------------------------------------------------
+def center_crop_square(img):
+    """Crop the centre square so non-square photos do not squash the pattern."""
+    height, width = img.shape[:2]
+    side = min(height, width)
+    top = (height - side) // 2
+    left = (width - side) // 2
+    return img[top : top + side, left : left + side]
+
+
 def preprocess_image(img):
-    """Resize -> grayscale + HSV -> Gaussian blur -> histogram equalization.
+    """Centre crop -> resize -> grayscale + HSV -> blur -> equalization.
 
     Returns a dict with the processed 'gray' image plus the 'hsv' image and the
     'resized' BGR image (useful for returning intermediate images to the UI).
     """
-    resized = cv2.resize(img, IMG_SIZE, interpolation=cv2.INTER_AREA)
+    cropped = center_crop_square(img)
+    resized = cv2.resize(cropped, IMG_SIZE, interpolation=cv2.INTER_AREA)
     gray = cv2.cvtColor(resized, cv2.COLOR_BGR2GRAY)
     hsv = cv2.cvtColor(resized, cv2.COLOR_BGR2HSV)
     gray = cv2.GaussianBlur(gray, GAUSSIAN_KERNEL, GAUSSIAN_SIGMA)

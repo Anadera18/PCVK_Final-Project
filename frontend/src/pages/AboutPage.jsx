@@ -30,8 +30,7 @@ export default function AboutPage({ navigate }) {
           <h1>Helping you recognize batik patterns.</h1>
           <p>
             Batik Lens looks at a photo of cloth and suggests which Indonesian
-            batik motif it most resembles, with confidence scores for its top
-            three matches.
+            batik motif it most resembles.
           </p>
         </section>
 
@@ -82,11 +81,9 @@ export default function AboutPage({ navigate }) {
         <aside className="about-limitations">
           <strong>About these results</strong>
           <p>
-            The project uses 238 usable images across five classes. In the
-            evaluation, its Random Forest reached 68.8% accuracy on 48 held-out
-            images and 62.2% mean accuracy across five validation folds. Similar
+            The project uses 238 usable images across five classes. Similar
             geometric motifs can be difficult to distinguish, and a pattern
-            outside these five classes may still receive a closest match. Treat
+            outside these five classes may still receive a prediction. Treat
             predictions as a guide, not as authentication.
           </p>
         </aside>
