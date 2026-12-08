@@ -1,7 +1,8 @@
 """BatikLens - FastAPI backend.
 
 Endpoints:
-    GET  /            -> health check / API info
+    GET  /            -> API info
+    GET  /health      -> model readiness health check
     GET  /motifs      -> list of supported motif classes + descriptions
     POST /predict     -> upload an image, get the top-k predicted motifs
 
@@ -13,6 +14,7 @@ Interactive API docs are then available at http://localhost:8000/docs
 """
 
 import base64
+import os
 from contextlib import asynccontextmanager
 
 import cv2
@@ -39,12 +41,7 @@ classifier = BatikClassifier()
 # ---------------------------------------------------------------------------
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    try:
-        classifier.load()
-        print("Model loaded successfully.")
-    except FileNotFoundError as exc:
-        print(f"WARNING: could not load model ({exc}). "
-              f"Run scripts/deploy_candidate_77_model.py to create files in models/.")
+    classifier.load()
     yield
 
 
@@ -55,12 +52,17 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS so the React frontend (different port) can call this API during dev.
+# Use the deployed frontend origin in production; default to local Vite/preview.
+frontend_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("FRONTEND_ORIGIN", "").split(",")
+    if origin.strip()
+] or ["http://localhost:5173", "http://localhost:4173"]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # tighten in production
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origins=frontend_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
@@ -118,8 +120,13 @@ def root():
     return {
         "name": "Batik Lens API",
         "status": "ready" if classifier.is_ready() else "model not loaded",
-        "endpoints": ["/", "/motifs", "/motifs/{slug}", "/predict", "/docs"],
+        "endpoints": ["/health", "/motifs", "/motifs/{slug}", "/predict", "/docs"],
     }
+
+
+@app.get("/health")
+def health():
+    return {"status": "ready" if classifier.is_ready() else "not_ready"}
 
 
 @app.get("/motifs")
@@ -150,7 +157,7 @@ async def predict(file: UploadFile = File(...)):
                    f"Allowed: {sorted(ALLOWED_CONTENT_TYPES)}",
         )
 
-    contents = await file.read()
+    contents = await file.read(MAX_FILE_SIZE + 1)
     if len(contents) > MAX_FILE_SIZE:
         raise HTTPException(status_code=413, detail="File too large (max 5 MB).")
 

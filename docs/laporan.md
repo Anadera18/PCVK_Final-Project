@@ -276,7 +276,7 @@ Reading the matrix (rows are actual classes, columns are predictions):
 ## 6. Website framework
 
 **Frontend: React.** Handles image selection (gallery or camera capture through a
-file input), shows the four-step analysis state, displays the predicted motif with
+file input), shows the five-step analysis state, displays the predicted motif with
 its description, and lets the user browse all supported motifs.
 
 **Backend: FastAPI (Python).** Reasons for choosing it:

@@ -1,4 +1,4 @@
-import { API_BASE, MOCK_PREDICTIONS } from "./config";
+import { API_BASE } from "./config";
 
 export async function getMotifs() {
   const response = await fetch(API_BASE + "/motifs");
@@ -7,18 +7,6 @@ export async function getMotifs() {
 }
 
 export async function predictImage(file) {
-  if (MOCK_PREDICTIONS) {
-    await new Promise((r) => setTimeout(r, 800));
-    return {
-      predictions: [
-        { label: "megamendung", probability: 0.78 },
-        { label: "parang", probability: 0.14 },
-        { label: "celup", probability: 0.08 },
-      ],
-      images: {},
-      feature_length: 114,
-    };
-  }
   const form = new FormData();
   form.append("file", file);
   const res = await fetch(API_BASE + "/predict", {

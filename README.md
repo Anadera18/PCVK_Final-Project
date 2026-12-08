@@ -34,13 +34,13 @@ photo → centre crop → preprocessing → features (GLCM + LBP + HSV) → Rand
 ```
 Final_Project/
 ├── notebooks/
-│   └── batik_lens_pipeline.ipynb         # full pipeline + executed 77.1% result
+│   └── batik_lens_pipeline.ipynb         # full pipeline and 77.1% evaluation code
 ├── scripts/
 │   ├── compare_candidate_classifiers.py  # reproduces the 77.1% hold-out result
 │   ├── deploy_candidate_77_model.py      # fits the deployed model on all source images
 │   └── features.py                       # shared preprocessing/feature helpers
 ├── backend/                  # REST API (FastAPI) for prediction
-│   ├── main.py               # endpoints: / , /motifs , /motifs/{slug} , /predict , /docs
+│   ├── main.py               # endpoints: /health , /motifs , /motifs/{slug} , /predict , /docs
 │   ├── classifier.py         # preprocessing + feature extraction + prediction
 │   ├── motifs.py             # curated motif metadata
 │   └── requirements.txt
@@ -56,8 +56,9 @@ Final_Project/
 └── README.md
 ```
 
-The full pipeline lives in `notebooks/batik_lens_pipeline.ipynb`, including the
-executed hold-out evaluation and the model-saving cells. The scripts in
+The full pipeline code lives in `notebooks/batik_lens_pipeline.ipynb`, including
+the hold-out evaluation and model-saving cells. Saved cell outputs are cleared to
+keep the notebook small; use **Run All** to reproduce the figures and results. The scripts in
 `scripts/` reproduce the same result non-interactively and refit the deployment
 model. Training reads the reviewed source dataset at `D:\BI\pcvkdataset`, which
 is kept outside the repository.
@@ -125,3 +126,22 @@ Open http://localhost:5173 (the backend must be running). The frontend proxies
   by the deployed 114-feature backend.
 - The model predicts the closest of the five supported motifs; it is not a
   general-purpose batik classifier.
+
+## Free deployment
+
+The frontend is prepared for Cloudflare Pages; the FastAPI model API is prepared for a Render free web service. These steps assume this project is already pushed to a GitHub repository. The model artifact is about 9.3 MiB. The API accepts JPEG, PNG, BMP, and WEBP uploads up to 5 MiB. Render's free service has 512 MB RAM and 0.1 CPU, sleeps after 15 minutes idle, and may take about a minute to wake. The local model process used about 196 MiB after one prediction; Render's lower CPU can make requests slower.
+
+### Deploy the API on Render
+
+1. Sign in to Render and choose **New > Web Service**. Connect the GitHub repository containing this project.
+2. Leave **Root Directory** blank, select **Docker**, set **Dockerfile Path** to `./Dockerfile`, and choose the **Free** instance type, then set **Health Check Path** to `/health` under **Advanced**.
+3. Add `FRONTEND_ORIGIN` with `http://localhost:5173,http://localhost:4173` for the first deploy. Choose **Create Web Service** and wait for it to become live; copy its `https://...onrender.com` URL.
+
+### Deploy the frontend on Cloudflare Pages
+
+1. In Cloudflare, open **Workers & Pages > Create > Pages > Connect to Git** and select the same repository.
+2. Set **Root directory** to `frontend`, **Build command** to `npm run build`, and **Build output directory** to `dist`.
+3. Add the production environment variable `VITE_API_BASE_URL` using the Render URL copied above, then choose **Save and Deploy**. The included `_redirects` file sends deep links to the React app.
+4. Copy the deployed `https://...pages.dev` origin. In Render, open the service's **Environment** settings, replace `FRONTEND_ORIGIN` with that exact origin, then save and redeploy.
+
+No account, repository push, or deployment was performed as part of this preparation. Render sleeps after idle periods and may be rate-limited under its free allowance; Cloudflare Pages remains a static site with free-plan build and asset limits.

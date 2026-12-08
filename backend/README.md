@@ -7,7 +7,8 @@ It reuses the exact preprocessing + feature pipeline used by the training script
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/` | Health check / API info |
+| GET | `/` | API info |
+| GET | `/health` | Model readiness health check |
 | GET | `/motifs` | List supported motifs with descriptions, origins and references |
 | GET | `/motifs/{slug}` | Retrieve details for one motif |
 | POST | `/predict` | Upload an image and get the ranked predictions enriched with motif details |
@@ -33,7 +34,7 @@ Then open http://localhost:8000/docs to test the API from the browser.
 ## Example request
 
 ```powershell
-curl -X POST http://localhost:8000/predict -F "file=@..\data\selected\parang\1.jpg"
+curl.exe -X POST http://localhost:8000/predict -F "file=@..\frontend\src\assets\motifs\parang.jpg"
 ```
 
 Example response:
