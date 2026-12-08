@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { getMotifs, predictImage } from "./api";
-import {
-  ACCEPTED_TYPES,
-  LOW_CONFIDENCE_THRESHOLD,
-  MAX_FILE_SIZE,
-} from "./config";
+import { ACCEPTED_TYPES, MAX_FILE_SIZE } from "./config";
 import ScanPage from "./pages/ScanPage";
 import AnalysingPage from "./pages/AnalysingPage";
 import ResultPage from "./pages/ResultPage";
@@ -67,12 +63,7 @@ export default function App() {
       .then((data) => {
         if (!active) return;
         setResult(data);
-        const confidence = data.predictions?.[0]?.probability || 0;
-        navigate(
-          confidence < LOW_CONFIDENCE_THRESHOLD
-            ? "/result/uncertain"
-            : "/result",
-        );
+        navigate("/result");
       })
       .catch((reason) => {
         if (active)
@@ -128,13 +119,12 @@ export default function App() {
         photoUrl={photoUrl}
       />
     );
-  if (route === "/result" || route === "/result/uncertain")
+  if (route === "/result")
     return (
       <ResultPage
         navigate={navigate}
         result={result}
         photoUrl={photoUrl}
-        uncertain={route === "/result/uncertain"}
         motifCatalog={motifCatalog}
       />
     );
