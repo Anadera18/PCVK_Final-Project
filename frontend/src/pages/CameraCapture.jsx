@@ -7,6 +7,7 @@ export default function CameraCapture({
   error,
   onClose,
   onChooseGallery,
+  onUseDeviceCamera,
   onCapture,
 }) {
   const video = useRef(null);
@@ -70,6 +71,16 @@ export default function CameraCapture({
         </div>
         {(error || captureError) && (
           <p className="camera-error" role="alert">{captureError || error}</p>
+        )}
+        {error && (
+          <button
+            className="button button-gold"
+            type="button"
+            onClick={onUseDeviceCamera}
+          >
+            <Icon name="camera" size={18} />
+            Open device camera
+          </button>
         )}
         <div className="camera-actions">
           <button
