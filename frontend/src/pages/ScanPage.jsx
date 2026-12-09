@@ -18,6 +18,7 @@ function cameraErrorMessage(error) {
 export default function ScanPage({ navigate, onSelect, error, motifCatalog }) {
   const motifList = Object.values(motifCatalog);
   const gallery = useRef(null);
+  const deviceCamera = useRef(null);
   const cameraRequest = useRef(0);
   const cameraStream = useRef(null);
   const [cameraOpen, setCameraOpen] = useState(false);
@@ -28,6 +29,12 @@ export default function ScanPage({ navigate, onSelect, error, motifCatalog }) {
     if (!gallery.current) return;
     gallery.current.value = "";
     gallery.current.click();
+  };
+
+  const openDeviceCamera = () => {
+    if (!deviceCamera.current) return;
+    deviceCamera.current.value = "";
+    deviceCamera.current.click();
   };
 
   const change = (event) => onSelect(event.target.files?.[0]);
@@ -84,6 +91,15 @@ export default function ScanPage({ navigate, onSelect, error, motifCatalog }) {
           accept={ACCEPTED_TYPES.join(",")}
           onChange={change}
         />
+        <input
+          ref={deviceCamera}
+          id="device-camera-input"
+          className="visually-hidden"
+          type="file"
+          accept="image/*"
+          capture="environment"
+          onChange={change}
+        />
         <CameraCapture
           stream={stream}
           error={cameraError}
@@ -91,6 +107,10 @@ export default function ScanPage({ navigate, onSelect, error, motifCatalog }) {
           onChooseGallery={() => {
             closeCamera();
             openGallery();
+          }}
+          onUseDeviceCamera={() => {
+            closeCamera();
+            openDeviceCamera();
           }}
           onCapture={capturePhoto}
         />
@@ -105,6 +125,15 @@ export default function ScanPage({ navigate, onSelect, error, motifCatalog }) {
         className="visually-hidden"
         type="file"
         accept={ACCEPTED_TYPES.join(",")}
+        onChange={change}
+      />
+      <input
+        ref={deviceCamera}
+        id="device-camera-input"
+        className="visually-hidden"
+        type="file"
+        accept="image/*"
+        capture="environment"
         onChange={change}
       />
       <div className="app-shell scan-shell">
@@ -141,14 +170,24 @@ export default function ScanPage({ navigate, onSelect, error, motifCatalog }) {
               </div>
             </div>
             <div className="scan-actions">
-              <button
-                className="button button-gold"
-                type="button"
-                onClick={openCamera}
-              >
-                <Icon name="camera" size={18} />
-                Take photo
-              </button>
+              {!window.isSecureContext ? (
+                <label
+                  className="button button-gold"
+                  htmlFor="device-camera-input"
+                >
+                  <Icon name="camera" size={18} />
+                  Take photo
+                </label>
+              ) : (
+                <button
+                  className="button button-gold"
+                  type="button"
+                  onClick={openCamera}
+                >
+                  <Icon name="camera" size={18} />
+                  Take photo
+                </button>
+              )}
               <button
                 className="button button-outline"
                 type="button"
